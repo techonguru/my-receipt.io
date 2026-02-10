@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zenith Plast Distributors - Receipt System (KES)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #1e6b3a 0%, #28a745 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 10px 10px 0 0;
+            text-align: center;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+        
+        .logo {
+            font-size: 2.5rem;
+            background: white;
+            color: #1e6b3a;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 5px;
+        }
+        
+        .tagline {
+            font-style: italic;
+            opacity: 0.9;
+            font-size: 1.1rem;
+        }
+        
+        .receipt-container {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .form-section, .preview-section {
+            flex: 1;
+            min-width: 300px;
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+        
+        h2 {
+            color: #1e6b3a;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #eaeaea;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #444;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 16px;
+            transition: border 0.3s;
+        }
+        
+        input:focus, select:focus {
+            border-color: #28a745;
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(40, 167, 69, 0.2);
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background-color: #28a745;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #1e6b3a;
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background-color: #17a2b8;
+            color: white;
+            margin-left: 10px;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #138496;
+            transform: translateY(-2px);
+        }
+        
+        .btn-print {
+            background-color: #6f42c1;
+            color: white;
+        }
+        
+        .btn-print:hover {
+            background-color: #563d7c;
+            transform: translateY(-2px);
+        }
+        
+        .buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 25px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        
+        th {
+            background-color: #f8f9fa;
+            padding: 12px 10px;
+            text-align: left;
+            font-weight: 600;
+            color: #1e6b3a;
+            border-bottom: 2px solid #eaeaea;
+        }
+        
+        td {
+            padding: 12px 10px;
+            border-bottom: 1px solid #eaeaea;
+        }
+        
+        .total-row {
+            font-weight: bold;
+            background-color: #f8f9fa;
+        }
+        
+        .receipt-preview {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+        
+        .receipt-header {
+            text-align: center;
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 2px dashed #ddd;
+        }
+        
+        .receipt-title {
+            font-size: 1.8rem;
+            color: #1e6b3a;
+            margin-bottom: 5px;
+        }
+        
+        .receipt-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .receipt-info div {
+            margin-bottom: 5px;
+        }
+        
+        .receipt-table {
+            margin-bottom: 25px;
+            overflow-x: auto;
+        }
+        
+        .receipt-footer {
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 2px dashed #ddd;
+            text-align: center;
+            font-style: italic;
+            color: #666;
+        }
+        
+        .receipt-total {
+            font-size: 1.3rem;
+            color: #1e6b3a;
+            font-weight: bold;
+            text-align: right;
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 6px;
+        }
+        
+        footer {
+            background: #1e6b3a;
+            color: white;
+            padding: 25px;
+            border-radius: 0 0 10px 10px;
+            text-align: center;
+            margin-top: 30px;
+            box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+        
+        .footer-section p {
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+        
+        .copyright {
+            margin-top: 25px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        .currency-symbol {
+            color: #1e6b3a;
+            font-weight: bold;
+        }
+        
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            
+            .receipt-preview, .receipt-preview * {
+                visibility: visible;
+            }
+            
+            .receipt-preview {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                box-shadow: none;
+                padding: 20px;
+            }
+            
+            .no-print {
+                display: none !important;
+            }
+            
+            .receipt-total {
+                background-color: white !important;
+                border: 2px solid #1e6b3a;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .receipt-container {
+                flex-direction: column;
+            }
+            
+            .buttons {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+                margin-left: 0 !important;
+            }
+            
+            th, td {
+                padding: 8px 5px;
+                font-size: 14px;
+            }
+        }
+        
+        .sample-items {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #28a745;
+        }
+        
+        .sample-items h3 {
+            color: #1e6b3a;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+        
+        .sample-item-btn {
+            background-color: #6c757d;
+            color: white;
+            padding: 8px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            margin-right: 10px;
+            margin-bottom: 10px;
+            display: inline-block;
+        }
+        
+        .sample-item-btn:hover {
+            background-color: #5a6268;
+        }
+        
+        .calculation-hint {
+            font-size: 0.85rem;
+            color: #666;
+            margin-top: 5px;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo-container">
+                <div class="logo">ZP</div>
+                <div>
+                    <h1>Zenith Plast Distributors</h1>
+                    <p class="tagline">Quality Plastic Products for All Your Needs</p>
+                </div>
+            </div>
+        </header>
+        
+        <div class="receipt-container">
+            <section class="form-section">
+                <h2>Add Item to Receipt</h2>
+                <div class="form-group">
+                    <label for="quantity">Quantity</label>
+                    <input type="number" id="quantity" min="1" value="1">
+                </div>
+                
+                <div class="form-group">
+                    <label for="packaging">Packaging</label>
+                    <select id="packaging">
+                        <option value="Pieces">Pieces</option>
+                        <option value="Dozen">Dozen</option>
+                        <option value="Bundle">Bundle</option>
+                        <option value="Bag">Bag</option>
+                        <option value="Box">Box</option>
+                        <option value="Carton">Carton</option>
+                        <option value="Roll">Roll</option>
+                        <option value="Pack">Pack</option>
+                        <option value="Set">Set</option>
+                    </select>
+                    <div class="calculation-hint" id="packagingHint">
+                        Pieces: Sold as individual items
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="code">Product Code</label>
+                    <input type="text" id="code" placeholder="e.g., ZP-2023">
+                </div>
+                
+                <div class="form-group">
+                    <label for="description">Description</label>
+                    <input type="text" id="description" placeholder="Product description">
+                </div>
+                
+                <div class="form-group">
+                    <label for="pricePerPackage">Price per Package (KSh)</label>
+                    <input type="number" id="pricePerPackage" min="0" step="0.01" value="0">
+                    <div class="calculation-hint" id="packagePriceHint">
+                        Enter price for the selected packaging unit
+                    </div>
+                </div>
+                
+                <div class="buttons">
+                    <button class="btn btn-primary" id="addItem">Add Item to Receipt</button>
+                    <button class="btn btn-secondary" id="clearAll">Clear All Items</button>
+                </div>
+                
+                <div class="sample-items">
+                    <h3>Quick Add Sample Items:</h3>
+                    <button class="sample-item-btn" data-item='{"quantity":24,"packaging":"Pieces","code":"ZP-1001","description":"Plastic Cups","pricePerPackage":15}'>Plastic Cups (24 pieces)</button>
+                    <button class="sample-item-btn" data-item='{"quantity":3,"packaging":"Dozen","code":"ZP-2005","description":"Plastic Spoons","pricePerPackage":240}'>Plastic Spoons (3 dozen)</button>
+                    <button class="sample-item-btn" data-item='{"quantity":5,"packaging":"Bundle","code":"ZP-3012","description":"Shopping Bags","pricePerPackage":500}'>Shopping Bags (5 bundles)</button>
+                    <button class="sample-item-btn" data-item='{"quantity":2,"packaging":"Box","code":"ZP-1507","description":"Food Containers","pricePerPackage":1200}'>Food Containers (2 boxes)</button>
+                </div>
+            </section>
+            
+            <section class="preview-section">
+                <h2>Receipt Preview</h2>
+                <div class="receipt-preview" id="receiptPreview">
+                    <div class="receipt-header">
+                        <div class="receipt-title">Zenith Plast Distributors</div>
+                        <p>Bomet</p>
+                        <p>Phone: 0711 377 496</p>
+                    </div>
+                    
+                    <div class="receipt-info">
+                        <div>
+                            <strong>Receipt No:</strong> ZP-<span id="receiptNumber">00123</span>
+                        </div>
+                        <div>
+                            <strong>Date:</strong> <span id="currentDate"></span>
+                        </div>
+                        <div>
+                            <strong>Time:</strong> <span id="currentTime"></span>
+                        </div>
+                        <div>
+                            <strong>Customer:</strong> <span id="customerName">Walk-in Customer</span>
+                        </div>
+                    </div>
+                    
+                    <div class="receipt-table">
+                        <table id="receiptTable">
+                            <thead>
+                                <tr>
+                                    <th>Qty</th>
+                                    <th>Packaging</th>
+                                    <th>Code</th>
+                                    <th>Description</th>
+                                    <th>Price/Unit</th>
+                                    <th>Total (KSh)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="receiptItems">
+                                <!-- Items will be added here -->
+                                <tr>
+                                    <td colspan="6" style="text-align: center; padding: 30px; color: #999;">
+                                        No items added yet. Start by adding items using the form.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="receipt-total">
+                        TOTAL AMOUNT: KSh <span id="totalAmount">0.00</span>
+                    </div>
+                    
+                    <div class="receipt-footer">
+                        <p>Thank you for shopping with us.</p>
+                        <p>For inquiries, please contact: 0711 377 496</p>
+                    </div>
+                </div>
+                
+                <div class="buttons">
+                    <button class="btn btn-print no-print" id="printReceipt">Print / Download Receipt</button>
+                    <button class="btn btn-secondary no-print" id="updateCustomer">Update Customer Name</button>
+                    <button class="btn btn-primary no-print" id="newReceipt">New Receipt</button>
+                </div>
+            </section>
+        </div>
+        
+        <footer>
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Business Hours</h3>
+                    <p>Monday - Friday: 8:00 AM - 6:00 PM</p>
+                    <p>Saturday: 9:00 AM - 4:00 PM</p>
+                    <p>Sunday: 10:00 AM - 2:00 PM</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Our Products</h3>
+                    <p>Plastic Bags & Packaging</p>
+                    <p>Food Storage Containers</p>
+                    <p>Disposable Tableware</p>
+                    <p>Industrial Plastic Sheets</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Contact Us</h3>
+                    <p>Bomet, Kenya</p>
+                    <p>Phone: 0711 377 496</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Zenith Plast Distributors. All rights reserved.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Generate a random receipt number
+        document.getElementById('receiptNumber').textContent = Math.floor(Math.random() * 1000).toString().padStart(3, '0');
+        
+        // Set current date and time
+        function updateDateTime() {
+            const now = new Date();
+            
+            // Format date
+            const formattedDate = now.toLocaleDateString('en-KE', { 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric' 
+            });
+            document.getElementById('currentDate').textContent = formattedDate;
+            
+            // Format time
+            const formattedTime = now.toLocaleTimeString('en-KE', { 
+                hour: '2-digit', 
+                minute: '2-digit',
+                hour12: false
+            });
+            document.getElementById('currentTime').textContent = formattedTime;
+        }
+        
+        // Update date/time immediately and every minute
+        updateDateTime();
+        setInterval(updateDateTime, 60000);
+        
+        // Initialize receipt items array
+        let receiptItems = [];
+        let totalAmount = 0;
+        
+        // Format currency function for KSh
+        function formatCurrency(amount) {
+            return new Intl.NumberFormat('en-KE', {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            }).format(amount);
+        }
+        
+        // Update packaging hints based on selection
+        function updatePackagingHints() {
+            const packaging = document.getElementById('packaging').value;
+            const packagingHint = document.getElementById('packagingHint');
+            const packagePriceHint = document.getElementById('packagePriceHint');
+            
+            switch(packaging) {
+                case 'Pieces':
+                    packagingHint.textContent = 'Pieces: Sold as individual items';
+                    packagePriceHint.textContent = 'Enter price per piece';
+                    break;
+                case 'Dozen':
+                    packagingHint.textContent = 'Dozen: 12 pieces in one dozen';
+                    packagePriceHint.textContent = 'Enter price per dozen (12 pieces)';
+                    break;
+                case 'Bundle':
+                    packagingHint.textContent = 'Bundle: Multiple items bundled together';
+                    packagePriceHint.textContent = 'Enter price per bundle';
+                    break;
+                case 'Bag':
+                    packagingHint.textContent = 'Bag: Items packaged in bags';
+                    packagePriceHint.textContent = 'Enter price per bag';
+                    break;
+                case 'Box':
+                    packagingHint.textContent = 'Box: Items packaged in boxes';
+                    packagePriceHint.textContent = 'Enter price per box';
+                    break;
+                default:
+                    packagingHint.textContent = packaging + ': Standard packaging unit';
+                    packagePriceHint.textContent = 'Enter price per ' + packaging.toLowerCase();
+            }
+        }
+        
+        // Update hints when packaging changes
+        document.getElementById('packaging').addEventListener('change', updatePackagingHints);
+        
+        // Initialize hints
+        updatePackagingHints();
+        
+        // Add item to receipt function
+        document.getElementById('addItem').addEventListener('click', function() {
+            addItemFromForm();
+        });
+        
+        function addItemFromForm() {
+            // Get form values
+            const quantity = parseInt(document.getElementById('quantity').value) || 1;
+            const packaging = document.getElementById('packaging').value;
+            const code = document.getElementById('code').value.trim() || 'ZP-GEN';
+            const description = document.getElementById('description').value.trim() || 'General Plastic Product';
+            let pricePerPackage = parseFloat(document.getElementById('pricePerPackage').value) || 0;
+            
+            // Validate inputs
+            if (description === '' || description === 'General Plastic Product') {
+                alert('Please enter a product description');
+                document.getElementById('description').focus();
+                return;
+            }
+            
+            if (pricePerPackage === 0) {
+                alert('Please enter price per package');
+                document.getElementById('pricePerPackage').focus();
+                return;
+            }
+            
+            // Calculate total for this item
+            let itemTotal = pricePerPackage * quantity;
+            
+            // Add to receipt items array
+            receiptItems.push({
+                quantity,
+                packaging,
+                code,
+                description,
+                pricePerPackage,
+                itemTotal
+            });
+            
+            // Update receipt display
+            updateReceiptDisplay();
+            
+            // Reset form (keep packaging selection)
+            document.getElementById('quantity').value = 1;
+            document.getElementById('code').value = '';
+            document.getElementById('description').value = '';
+            document.getElementById('pricePerPackage').value = '';
+            
+            // Focus on code field for next entry
+            document.getElementById('code').focus();
+        }
+        
+        // Update receipt display function
+        function updateReceiptDisplay() {
+            const receiptItemsElement = document.getElementById('receiptItems');
+            const totalAmountElement = document.getElementById('totalAmount');
+            
+            // Clear current display
+            receiptItemsElement.innerHTML = '';
+            
+            // Reset total amount
+            totalAmount = 0;
+            
+            // Check if there are items
+            if (receiptItems.length === 0) {
+                receiptItemsElement.innerHTML = `
+                    <tr>
+                        <td colspan="6" style="text-align: center; padding: 30px; color: #999;">
+                            No items added yet. Start by adding items using the form.
+                        </td>
+                    </tr>
+                `;
+                totalAmountElement.textContent = '0.00';
+                return;
+            }
+            
+            // Add each item to the table
+            receiptItems.forEach((item, index) => {
+                const row = document.createElement('tr');
+                
+                row.innerHTML = `
+                    <td>${item.quantity}</td>
+                    <td>${item.packaging}</td>
+                    <td>${item.code}</td>
+                    <td>${item.description}</td>
+                    <td>KSh ${formatCurrency(item.pricePerPackage)}</td>
+                    <td><strong>KSh ${formatCurrency(item.itemTotal)}</strong></td>
+                `;
+                
+                receiptItemsElement.appendChild(row);
+                
+                // Add to total amount
+                totalAmount += item.itemTotal;
+            });
+            
+            // Update total amount display
+            totalAmountElement.textContent = formatCurrency(totalAmount);
+        }
+        
+        // Clear all items function
+        document.getElementById('clearAll').addEventListener('click', function() {
+            if (receiptItems.length > 0) {
+                if (confirm('Are you sure you want to clear all items from the receipt?')) {
+                    receiptItems = [];
+                    updateReceiptDisplay();
+                }
+            }
+        });
+        
+        // Function to download receipt as PDF
+        function downloadReceiptAsPDF() {
+            if (receiptItems.length === 0) {
+                alert('Please add at least one item to the receipt before downloading.');
+                return;
+            }
+            
+            // Generate a unique filename
+            const receiptNumber = document.getElementById('receiptNumber').textContent;
+            const date = new Date().toISOString().slice(0, 10).replace(/-/g, '');
+            const filename = `Zenith_Plast_Receipt_${receiptNumber}_${date}.pdf`;
+            
+            // Create a print-friendly version
+            const printWindow = window.open('', '_blank');
+            printWindow.document.write(`
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    <title>Receipt ${receiptNumber}</title>
+                    <style>
+                        body { font-family: Arial, sans-serif; padding: 20px; }
+                        .receipt-header { text-align: center; margin-bottom: 30px; }
+                        .receipt-title { font-size: 24px; font-weight: bold; color: #1e6b3a; }
+                        .receipt-info { display: flex; justify-content: space-between; margin-bottom: 20px; }
+                        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+                        th { background-color: #f2f2f2; padding: 10px; text-align: left; border-bottom: 2px solid #ddd; }
+                        td { padding: 10px; border-bottom: 1px solid #ddd; }
+                        .total { text-align: right; font-size: 18px; font-weight: bold; margin-top: 20px; padding: 10px; background-color: #f8f9fa; }
+                        .footer { text-align: center; margin-top: 30px; font-style: italic; color: #666; }
+                    </style>
+                </head>
+                <body>
+                    <div class="receipt-header">
+                        <div class="receipt-title">Zenith Plast Distributors</div>
+                        <p>Bomet</p>
+                        <p>Phone: 0711 377 496</p>
+                    </div>
+                    
+                    <div class="receipt-info">
+                        <div><strong>Receipt No:</strong> ZP-${receiptNumber}</div>
+                        <div><strong>Date:</strong> ${document.getElementById('currentDate').textContent}</div>
+                        <div><strong>Time:</strong> ${document.getElementById('currentTime').textContent}</div>
+                        <div><strong>Customer:</strong> ${document.getElementById('customerName').textContent}</div>
+                    </div>
+                    
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Qty</th>
+                                <th>Packaging</th>
+                                <th>Code</th>
+                                <th>Description</th>
+                                <th>Price/Unit</th>
+                                <th>Total (KSh)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${receiptItems.map(item => `
+                                <tr>
+                                    <td>${item.quantity}</td>
+                                    <td>${item.packaging}</td>
+                                    <td>${item.code}</td>
+                                    <td>${item.description}</td>
+                                    <td>KSh ${formatCurrency(item.pricePerPackage)}</td>
+                                    <td>KSh ${formatCurrency(item.itemTotal)}</td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                    
+                    <div class="total">
+                        TOTAL AMOUNT: KSh ${formatCurrency(totalAmount)}
+                    </div>
+                    
+                    <div class="footer">
+                        <p>Thank you for shopping with us.</p>
+                        <p>For inquiries, please contact: 0711 377 496</p>
+                    </div>
+                    
+                    <script>
+                        // Auto-print and close after a short delay
+                        setTimeout(() => {
+                            window.print();
+                            setTimeout(() => window.close(), 1000);
+                        }, 500);
+                    <\/script>
+                </body>
+                </html>
+            `);
+            printWindow.document.close();
+        }
+        
+        // Print/Download receipt function
+        document.getElementById('printReceipt').addEventListener('click', function() {
+            if (receiptItems.length === 0) {
+                alert('Please add at least one item to the receipt before printing.');
+                return;
+            }
+            
+            // Ask user if they want to print or download
+            const userChoice = confirm('Click OK to download as PDF, or Cancel to print directly');
+            
+            if (userChoice) {
+                // Download as PDF
+                downloadReceiptAsPDF();
+            } else {
+                // Print directly
+                const receiptNumber = document.getElementById('receiptNumber').textContent;
+                const date = new Date().toISOString().slice(0, 10).replace(/-/g, '');
+                const filename = `Zenith_Plast_Receipt_${receiptNumber}_${date}.pdf`;
+                
+                alert(`Ready to print. After printing, you can save as PDF using your browser's print dialog.\n\nSuggested filename: ${filename}\n\nSelect "Save as PDF" as your printer.`);
+                window.print();
+            }
+        });
+        
+        // Update customer name function
+        document.getElementById('updateCustomer').addEventListener('click', function() {
+            const currentName = document.getElementById('customerName').textContent;
+            const newName = prompt('Enter customer name:', currentName);
+            
+            if (newName && newName.trim() !== '') {
+                document.getElementById('customerName').textContent = newName.trim();
+            }
+        });
+        
+        // New receipt function
+        document.getElementById('newReceipt').addEventListener('click', function() {
+            if (receiptItems.length > 0) {
+                if (!confirm('Creating a new receipt will clear the current one. Continue?')) {
+                    return;
+                }
+            }
+            
+            // Clear current receipt
+            receiptItems = [];
+            updateReceiptDisplay();
+            
+            // Generate new receipt number
+            document.getElementById('receiptNumber').textContent = Math.floor(Math.random() * 1000).toString().padStart(3, '0');
+            
+            // Reset customer name
+            document.getElementById('customerName').textContent = 'Walk-in Customer';
+            
+            // Update date/time
+            updateDateTime();
+            
+            alert('New receipt created. You can now add items.');
+        });
+        
+        // Allow pressing Enter in form fields to add items
+        const formInputs = document.querySelectorAll('input, select');
+        formInputs.forEach(input => {
+            input.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    addItemFromForm();
+                }
+            });
+        });
+        
+        // Add sample items functionality
+        document.querySelectorAll('.sample-item-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const itemData = JSON.parse(this.getAttribute('data-item'));
+                
+                // Fill the form with sample data
+                document.getElementById('quantity').value = itemData.quantity;
+                document.getElementById('packaging').value = itemData.packaging;
+                document.getElementById('code').value = itemData.code;
+                document.getElementById('description').value = itemData.description;
+                document.getElementById('pricePerPackage').value = itemData.pricePerPackage;
+                
+                // Update hints for the selected packaging
+                updatePackagingHints();
+                
+                // Add the item
+                addItemFromForm();
+            });
+        });
+        
+        // Add some sample data on first load for demonstration
+        window.addEventListener('DOMContentLoaded', function() {
+            // Add a sample item after a short delay to show how it works
+            setTimeout(() => {
+                if (receiptItems.length === 0) {
+                    // Example 1: Pieces
+                    receiptItems.push({
+                        quantity: 24,
+                        packaging: 'Pieces',
+                        code: 'ZP-1001',
+                        description: 'Plastic Cups',
+                        pricePerPackage: 15,
+                        itemTotal: 15 * 24
+                    });
+                    
+                    // Example 2: Dozen
+                    receiptItems.push({
+                        quantity: 3,
+                        packaging: 'Dozen',
+                        code: 'ZP-2005',
+                        description: 'Plastic Spoons',
+                        pricePerPackage: 240,
+                        itemTotal: 240 * 3
+                    });
+                    
+                    // Example 3: Bundle
+                    receiptItems.push({
+                        quantity: 5,
+                        packaging: 'Bundle',
+                        code: 'ZP-3012',
+                        description: 'Shopping Bags',
+                        pricePerPackage: 500,
+                        itemTotal: 500 * 5
+                    });
+                    
+                    updateReceiptDisplay();
+                }
+            }, 500);
+        });
+    </script>
+</body>
+</html>
